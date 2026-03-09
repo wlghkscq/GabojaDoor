@@ -1,0 +1,141 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  height: 70px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.headerContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.menuButton {
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.scrolled .menuButton {
+  color: var(--foreground);
+}
+
+.logoText {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--foreground);
+}
+
+.quickMenu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.quickMenuLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+.quickIcons {
+  display: flex;
+  gap: 10px;
+}
+
+.quickIcon {
+  width: 36px;
+  height: 36px;
+  background: var(--gray-100);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-800);
+  transition: all 0.2s ease;
+}
+
+.quickIcon:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Overlay Menu */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: white;
+  z-index: 2000;
+  transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.overlayOpen {
+  left: 0;
+}
+
+.overlayHeader {
+  padding: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.closeButton {
+  padding: 10px;
+}
+
+.nav {
+  margin-top: 50px;
+  padding: 0 40px;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.navList li a {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--foreground);
+  transition: color 0.2s ease;
+}
+
+.navList li a:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .logoText {
+    font-size: 20px;
+  }
+  .quickMenuLabel {
+    display: none;
+  }
+  .navList li a {
+    font-size: 24px;
+  }
+}
